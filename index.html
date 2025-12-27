@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Controlled Browser</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #111; }
+    #bar { display: flex; padding: 8px; background: #1a1a1a; }
+    input { flex: 1; background: #222; color: white; border: none; padding: 6px; }
+    button { margin-left: 6px; }
+    iframe { width: 100%; height: calc(100vh - 42px); border: none; }
+  </style>
+</head>
+<body>
+
+<div id="bar">
+  <input id="url" value="https://www.youtube.com">
+  <button onclick="loadSite()">GO</button>
+</div>
+
+<iframe id="view"></iframe>
+
+<script>
+  function loadSite() {
+    const url = document.getElementById("url").value;
+    document.getElementById("view").src = url;
+  }
+// Kill comments
+document.querySelectorAll("#comments").forEach(e => e.remove());
+
+// Kill sidebar
+document.querySelectorAll("#secondary").forEach(e => e.remove());
+
+// Kill shorts
+document.querySelectorAll("ytd-reel-shelf-renderer").forEach(e => e.remove());
+</script>
+
+</body>
+</html>
